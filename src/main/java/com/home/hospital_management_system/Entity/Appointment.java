@@ -25,7 +25,8 @@ public class Appointment {
     @JoinColumn(name = "patient_id",nullable = false) //Owning Side
     private Patient patient;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
+    @ToString.Exclude
     @JoinColumn(name = "doctor_id",nullable = false) //Owning Side
     private Doctor doctor;
 

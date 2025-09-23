@@ -21,8 +21,7 @@ public class Patient {
 
     @Column(nullable = false,length = 60)
     private String name;
-    @Column(nullable = false,length = 60)
-    private String surname;
+
 
     @Column(unique = true,nullable = false,length = 60)
     private String email;
@@ -49,7 +48,7 @@ public class Patient {
     @JoinColumn(name = "patient_insurance_id", nullable = false) //Owning Side
     private Insurance insurance;
 
-    @OneToMany(mappedBy = "patient" , cascade = CascadeType.ALL,orphanRemoval = true) //Inverse side
+    @OneToMany(mappedBy = "patient" , cascade = CascadeType.ALL,orphanRemoval = true,fetch = FetchType.EAGER) //Inverse side
 
     private List<Appointment> appointments = new ArrayList<>();
 
