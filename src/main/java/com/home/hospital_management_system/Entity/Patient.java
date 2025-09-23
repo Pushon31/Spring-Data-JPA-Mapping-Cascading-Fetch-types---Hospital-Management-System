@@ -1,17 +1,17 @@
 package com.home.hospital_management_system.Entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Data
+@Getter
+@Setter
 @AllArgsConstructor
 @NoArgsConstructor
 public class Patient {
@@ -45,12 +45,12 @@ public class Patient {
 
     private String phoneNumber;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL,orphanRemoval = true)
     @JoinColumn(name = "patient_insurance_id", nullable = false) //Owning Side
     private Insurance insurance;
 
-    @OneToMany(mappedBy = "patient") //Inverse side
+    @OneToMany(mappedBy = "patient" , cascade = CascadeType.ALL,orphanRemoval = true) //Inverse side
 
-    private List<Appointment> appointment;
+    private List<Appointment> appointments = new ArrayList<>();
 
 }

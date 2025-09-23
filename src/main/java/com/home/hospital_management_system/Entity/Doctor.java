@@ -3,6 +3,7 @@ package com.home.hospital_management_system.Entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -27,8 +28,8 @@ public class Doctor {
    @Column(length = 200)
    private String specialization;
 
-    @OneToMany(mappedBy = "doctor")
-    private List<Appointment> appointments; //inverse side
+    @OneToMany(mappedBy = "doctor",cascade = CascadeType.ALL,orphanRemoval = true)
+    private List<Appointment> appointments = new ArrayList<>(); //inverse side
     @ManyToMany(mappedBy = "doctors")
     private Set<Department> departments = new HashSet<>();
 
