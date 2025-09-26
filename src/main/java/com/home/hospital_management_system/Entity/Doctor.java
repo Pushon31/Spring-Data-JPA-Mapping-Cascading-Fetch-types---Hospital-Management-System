@@ -1,5 +1,7 @@
 package com.home.hospital_management_system.Entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -31,6 +33,7 @@ public class Doctor {
     @OneToMany(mappedBy = "doctor",cascade = CascadeType.ALL,orphanRemoval = true)
     private List<Appointment> appointments = new ArrayList<>(); //inverse side
     @ManyToMany(mappedBy = "doctors")
+    @JsonIgnore
     private Set<Department> departments = new HashSet<>();
 
 

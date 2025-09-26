@@ -1,5 +1,6 @@
 package com.home.hospital_management_system.Entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -29,6 +30,7 @@ public class Department {
     @JoinTable(name = "Department_Doctors",
     joinColumns = @JoinColumn(name = "dept_id"),
     inverseJoinColumns = @JoinColumn (name = "docter_id"))
+
     private Set<Doctor> doctors = new HashSet<>();
 
 }
